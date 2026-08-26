@@ -1,0 +1,4307 @@
+/* ========================================
+   MADEBYSHIN / SHINVERSE
+   Global Foundation
+   Phase 1.2.5
+   ======================================== */
+
+
+/* ---------- DESIGN VARIABLES ---------- */
+
+:root {
+    --bg-primary: #050806;
+    --bg-surface: #0a100d;
+    --bg-surface-hover: #0e1712;
+
+    --emerald: #00ff88;
+    --emerald-soft: #00cc6a;
+    --emerald-dark: #007a43;
+
+    --text-primary: #f2fff8;
+    --text-secondary: #a8b8af;
+    --text-muted: #6f7d75;
+
+    --border: #183025;
+    --border-emerald: #1c6b49;
+
+    --shadow-emerald: rgba(0, 255, 136, 0.15);
+
+    --radius-small: 8px;
+    --radius-medium: 14px;
+    --radius-large: 20px;
+
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+}
+
+
+/* ---------- RESET ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ---------- DOCUMENT ---------- */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background:
+        radial-gradient(
+            circle at top,
+            rgba(0, 255, 136, 0.05),
+            transparent 35%
+        ),
+        var(--bg-primary);
+
+    color: var(--text-primary);
+
+    line-height: 1.6;
+}
+
+
+/* ---------- NAVIGATION ---------- */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 1rem 4%;
+
+    background: rgba(5, 8, 6, 0.88);
+
+    border-bottom: 1px solid var(--border);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+
+/* ---------- BRAND ---------- */
+
+nav > a:first-child {
+    color: var(--text-primary);
+
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+
+    transition:
+        color var(--transition-fast),
+        text-shadow var(--transition-fast);
+}
+
+nav > a:first-child:hover {
+    color: var(--emerald);
+
+    text-shadow:
+        0 0 12px var(--shadow-emerald);
+}
+
+
+/* ---------- NAVIGATION LINKS ---------- */
+
+nav > div {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+nav > div a {
+    position: relative;
+
+    color: var(--text-secondary);
+
+    font-size: 0.95rem;
+    font-weight: 500;
+
+    padding: 0.35rem 0;
+
+    transition:
+        color var(--transition-fast),
+        text-shadow var(--transition-fast);
+}
+
+nav > div a:hover {
+    color: var(--emerald);
+
+    text-shadow:
+        0 0 10px var(--shadow-emerald);
+}
+
+
+/* ---------- NAVIGATION UNDERLINE ---------- */
+
+nav > div a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--emerald);
+
+    box-shadow:
+        0 0 8px var(--shadow-emerald);
+
+    transition:
+        width var(--transition-fast);
+}
+
+nav > div a:hover::after {
+    width: 100%;
+}
+
+
+/* ---------- MAIN PAGE LAYOUT ---------- */
+
+main {
+    width: min(1200px, 92%);
+    margin: 0 auto;
+
+    flex: 1;
+
+    padding: 5rem 0 6rem;
+}
+
+
+/* ---------- PAGE HEADER ---------- */
+
+.page-header {
+    max-width: 800px;
+
+    margin: 0 auto 5rem;
+
+    text-align: center;
+}
+
+.eyebrow {
+    margin-bottom: 0.8rem;
+
+    color: var(--emerald);
+
+    font-size: 0.8rem;
+    font-weight: 700;
+
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+
+    text-shadow:
+        0 0 12px var(--shadow-emerald);
+}
+
+.page-header h1 {
+    margin-bottom: 1rem;
+
+    color: var(--text-primary);
+
+    font-size: clamp(2.5rem, 7vw, 5rem);
+
+    line-height: 1;
+
+    letter-spacing: -0.04em;
+}
+
+.page-description {
+    max-width: 650px;
+
+    margin: 0 auto;
+
+    color: var(--text-secondary);
+
+    font-size: 1.05rem;
+}
+
+
+/* ---------- PAGE SECTIONS ---------- */
+
+.page-section {
+    width: 100%;
+
+    margin-bottom: 4rem;
+
+    padding: 2rem;
+
+    background: var(--bg-surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-medium);
+}
+
+.page-section h2 {
+    margin-bottom: 0.75rem;
+
+    color: var(--text-primary);
+
+    font-size: 1.8rem;
+}
+
+.page-section p {
+    color: var(--text-secondary);
+}
+
+
+/* ---------- CONTACT ---------- */
+
+.contact-links {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 1.5rem;
+
+    margin-top: 2rem;
+}
+
+.contact-links > div {
+    padding: 1.5rem;
+
+    background: var(--bg-primary);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-medium);
+
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast),
+        transform var(--transition-fast);
+}
+
+.contact-links > div:hover {
+    border-color: var(--border-emerald);
+
+    box-shadow:
+        0 0 20px var(--shadow-emerald);
+
+    transform: translateY(-2px);
+}
+
+.contact-links h3 {
+    margin-bottom: 0.5rem;
+
+    color: var(--text-primary);
+}
+
+.contact-links p {
+    margin-bottom: 1rem;
+
+    color: var(--text-muted);
+}
+
+
+/* ---------- FOOTER ---------- */
+
+footer {
+    width: 100%;
+
+    padding: 1.5rem 4%;
+
+    text-align: center;
+
+    background: var(--bg-surface);
+
+    border-top: 1px solid var(--border);
+}
+
+footer p {
+    color: var(--text-muted);
+
+    font-size: 0.85rem;
+}
+
+
+/* ---------- BUTTONS ---------- */
+
+button {
+    font: inherit;
+
+    color: var(--text-primary);
+
+    background: var(--bg-surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-small);
+
+    padding: 0.65rem 1rem;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition-fast),
+        border-color var(--transition-fast),
+        color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+button:hover {
+    color: var(--emerald);
+
+    background: var(--bg-surface-hover);
+
+    border-color: var(--border-emerald);
+
+    box-shadow:
+        0 0 18px var(--shadow-emerald);
+}
+
+
+/* ---------- LINKS ---------- */
+
+a {
+    color: inherit;
+
+    text-decoration: none;
+
+    transition:
+        color var(--transition-fast),
+        text-shadow var(--transition-fast);
+}
+
+
+/* ---------- FOCUS STATES ---------- */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--emerald);
+    outline-offset: 4px;
+}
+
+
+/* ---------- MEDIA ---------- */
+
+img,
+video {
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* ---------- TEXT SELECTION ---------- */
+
+::selection {
+    background: var(--emerald);
+    color: #00140b;
+}
+
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 700px) {
+
+    nav {
+        padding: 0.9rem 5%;
+    }
+
+    nav > div {
+        gap: 0.8rem;
+    }
+
+    nav > div a {
+        font-size: 0.8rem;
+    }
+
+    main {
+        width: min(92%, 600px);
+
+        padding: 3.5rem 0 4rem;
+    }
+
+    .page-header {
+        margin-bottom: 3rem;
+    }
+
+    .page-header h1 {
+        font-size: clamp(2.4rem, 13vw, 4rem);
+    }
+
+    .page-description {
+        font-size: 0.95rem;
+    }
+
+    .page-section {
+        padding: 1.4rem;
+    }
+
+    .contact-links {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ---------- REDUCED MOTION ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+
+
+/* ========================================
+   PHASE 2.1 — HOMEPAGE HERO
+   ======================================== */
+
+.hero {
+    min-height: calc(100vh - 76px);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 5rem 1.5rem;
+}
+
+.hero .eyebrow {
+    margin-bottom: 1rem;
+
+    color: var(--emerald);
+
+    font-size: 0.85rem;
+    font-weight: 700;
+
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+
+    text-shadow:
+        0 0 14px var(--shadow-emerald);
+}
+
+.hero h1 {
+    margin-bottom: 1.25rem;
+
+    color: var(--text-primary);
+
+    font-size: clamp(4rem, 12vw, 9rem);
+
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.06em;
+
+    text-shadow:
+        0 0 35px rgba(0, 255, 136, 0.08);
+}
+
+.hero-description {
+    max-width: 620px;
+
+    margin-bottom: 2.5rem;
+
+    color: var(--text-secondary);
+
+    font-size: clamp(1rem, 2vw, 1.25rem);
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 1rem;
+
+    flex-wrap: wrap;
+}
+
+
+/* ---------- HERO BUTTONS ---------- */
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 170px;
+
+    padding: 0.8rem 1.2rem;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-small);
+
+    font-size: 0.9rem;
+    font-weight: 700;
+
+    transition:
+        color var(--transition-fast),
+        background var(--transition-fast),
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast),
+        transform var(--transition-fast);
+}
+
+.button:hover {
+    transform: translateY(-2px);
+}
+
+
+/* ---------- PRIMARY BUTTON ---------- */
+
+.button-primary {
+    color: #00140b;
+
+    background: var(--emerald);
+
+    border-color: var(--emerald);
+
+    box-shadow:
+        0 0 20px var(--shadow-emerald);
+}
+
+.button-primary:hover {
+    color: #00140b;
+
+    background: #33ffa3;
+
+    border-color: #33ffa3;
+
+    box-shadow:
+        0 0 30px rgba(0, 255, 136, 0.25);
+}
+
+
+/* ---------- SECONDARY BUTTON ---------- */
+
+.button-secondary {
+    color: var(--text-primary);
+
+    background: transparent;
+
+    border-color: var(--border-emerald);
+}
+
+.button-secondary:hover {
+    color: var(--emerald);
+
+    background: var(--bg-surface);
+
+    border-color: var(--emerald);
+
+    box-shadow:
+        0 0 18px var(--shadow-emerald);
+}
+
+
+/* ---------- MOBILE HERO ---------- */
+
+@media (max-width: 700px) {
+
+    .hero {
+        min-height: calc(100vh - 64px);
+
+        padding: 4rem 1rem;
+    }
+
+    .hero h1 {
+        font-size: clamp(3.5rem, 18vw, 6rem);
+    }
+
+    .hero-description {
+        font-size: 1rem;
+    }
+
+    .hero-actions {
+        width: 100%;
+
+        flex-direction: column;
+    }
+
+    .button {
+        width: min(100%, 280px);
+    }
+}
+
+/* ========================================
+   PHASE 2.2 — HOMEPAGE SECTIONS
+   ======================================== */
+
+.home-section {
+    width: min(100%, 1000px);
+
+    margin: 0 auto 2rem;
+    padding: 4rem 3rem;
+
+    background: var(--bg-surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-medium);
+
+    text-align: center;
+
+    transition:
+        border-color var(--transition-normal),
+        box-shadow var(--transition-normal),
+        transform var(--transition-normal);
+}
+
+.home-section:hover {
+    border-color: var(--border-emerald);
+
+    box-shadow:
+        0 0 30px rgba(0, 255, 136, 0.06);
+
+    transform: translateY(-2px);
+}
+
+.home-section .eyebrow {
+    margin-bottom: 0.8rem;
+}
+
+.home-section h2 {
+    margin-bottom: 1rem;
+
+    color: var(--text-primary);
+
+    font-size: clamp(2rem, 5vw, 3.2rem);
+
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+}
+
+.home-section > p:not(.eyebrow) {
+    max-width: 650px;
+
+    margin: 0 auto;
+
+    color: var(--text-secondary);
+
+    font-size: 1.05rem;
+}
+
+.home-actions {
+    display: flex;
+    justify-content: center;
+
+    margin-top: 2rem;
+}
+
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 700px) {
+
+    .home-section {
+        padding: 3rem 1.4rem;
+    }
+
+    .home-section h2 {
+        font-size: clamp(1.8rem, 9vw, 2.6rem);
+    }
+
+    .home-section > p:not(.eyebrow) {
+        font-size: 0.95rem;
+    }
+
+    .home-actions {
+        width: 100%;
+    }
+}
+
+
+
+/* ========================================
+   GLASSMORPHISM — HOMEPAGE SECTIONS
+   ======================================== */
+
+.home-section {
+    background: rgba(10, 16, 13, 0.58);
+
+    border: 1px solid rgba(0, 255, 136, 0.12);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.035),
+        0 12px 40px rgba(0, 0, 0, 0.18);
+}
+
+.home-section:hover {
+    background: rgba(14, 23, 18, 0.64);
+
+    border-color: rgba(0, 255, 136, 0.28);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 16px 45px rgba(0, 0, 0, 0.24),
+        0 0 28px rgba(0, 255, 136, 0.06);
+}/* ========================================
+   PHASE 2.3 — PROJECT CARDS
+   ======================================== */
+
+.projects-section {
+    width: min(100%, 1100px);
+
+    margin: 0 auto;
+
+    padding: 0 0 4rem;
+}
+
+.projects-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 1.5rem;
+}
+
+
+/* ---------- PROJECT CARD ---------- */
+
+.project-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 300px;
+
+    padding: 1.7rem;
+
+    background: rgba(10, 16, 13, 0.58);
+
+    border: 1px solid rgba(0, 255, 136, 0.12);
+
+    border-radius: var(--radius-medium);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.035),
+        0 12px 40px rgba(0, 0, 0, 0.18);
+
+    transition:
+        transform var(--transition-normal),
+        border-color var(--transition-normal),
+        background var(--transition-normal),
+        box-shadow var(--transition-normal);
+}
+
+
+/* ---------- CARD HOVER ---------- */
+
+.project-card:hover {
+    transform: translateY(-6px);
+
+    background: rgba(14, 23, 18, 0.68);
+
+    border-color: rgba(0, 255, 136, 0.3);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 18px 45px rgba(0, 0, 0, 0.25),
+        0 0 30px rgba(0, 255, 136, 0.07);
+}
+
+
+/* ---------- CARD HEADER ---------- */
+
+.project-card-header {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-start;
+
+    margin-bottom: 2rem;
+}
+
+
+/* ---------- BADGE ---------- */
+
+.project-badge {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 0.35rem 0.65rem;
+
+    color: var(--emerald);
+
+    background: rgba(0, 255, 136, 0.07);
+
+    border: 1px solid rgba(0, 255, 136, 0.2);
+
+    border-radius: 999px;
+
+    font-size: 0.7rem;
+    font-weight: 800;
+
+    letter-spacing: 0.08em;
+}
+
+
+/* ---------- LIVE BADGE ---------- */
+
+.project-live {
+    background: rgba(0, 255, 136, 0.1);
+
+    border-color: rgba(0, 255, 136, 0.35);
+
+    box-shadow:
+        0 0 14px rgba(0, 255, 136, 0.08);
+}
+
+
+/* ---------- PROJECT TITLE ---------- */
+
+.project-card h2 {
+    margin-bottom: 0.8rem;
+
+    color: var(--text-primary);
+
+    font-size: 1.6rem;
+
+    line-height: 1.15;
+}
+
+
+/* ---------- PROJECT DESCRIPTION ---------- */
+
+.project-card > p {
+    color: var(--text-secondary);
+
+    font-size: 0.95rem;
+
+    line-height: 1.7;
+}
+
+
+/* ---------- CARD FOOTER ---------- */
+
+.project-card-footer {
+    display: flex;
+
+    align-items: center;
+
+    margin-top: auto;
+
+    padding-top: 2rem;
+}
+
+
+/* ---------- PROJECT STATUS ---------- */
+
+.project-status {
+    color: var(--text-muted);
+
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+
+/* ---------- PENDING PROJECTS ---------- */
+
+.project-pending {
+    opacity: 0.82;
+}
+
+.project-pending:hover {
+    opacity: 1;
+}
+
+
+/* ---------- PROJECT BUTTON ---------- */
+
+.project-card .button {
+    width: 100%;
+}
+
+
+/* ---------- TABLET ---------- */
+
+@media (max-width: 900px) {
+
+    .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 620px) {
+
+    .projects-section {
+        width: 100%;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+
+        gap: 1rem;
+    }
+
+    .project-card {
+        min-height: 280px;
+
+        padding: 1.4rem;
+    }
+
+}
+
+
+/* ========================================
+   PHASE 2.4 — FEATURED HOME SECTIONS
+   ======================================== */
+
+.projects-preview,
+.creative-preview {
+    position: relative;
+
+    overflow: hidden;
+
+    background: rgba(10, 16, 13, 0.58);
+
+    border: 1px solid rgba(0, 255, 136, 0.14);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.04),
+        0 14px 45px rgba(0, 0, 0, 0.2);
+
+    transition:
+        transform var(--transition-normal),
+        border-color var(--transition-normal),
+        box-shadow var(--transition-normal);
+}
+
+
+/* Subtle emerald atmosphere */
+
+.projects-preview::before,
+.creative-preview::before {
+    content: "";
+
+    position: absolute;
+
+    width: 220px;
+    height: 220px;
+
+    top: -120px;
+    right: -80px;
+
+    background: rgba(0, 255, 136, 0.06);
+
+    border-radius: 50%;
+
+    filter: blur(45px);
+
+    pointer-events: none;
+}
+
+
+/* Hover */
+
+.projects-preview:hover,
+.creative-preview:hover {
+    transform: translateY(-3px);
+
+    border-color: rgba(0, 255, 136, 0.28);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 18px 50px rgba(0, 0, 0, 0.24),
+        0 0 28px rgba(0, 255, 136, 0.07);
+}
+
+
+/* Keep content above the atmosphere */
+
+.projects-preview > *,
+.creative-preview > * {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* Featured section spacing */
+
+.projects-preview,
+.creative-preview {
+    padding: 4rem 3rem;
+}
+
+
+/* Buttons */
+
+.projects-preview .home-actions,
+.creative-preview .home-actions {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 0.8rem;
+
+    flex-wrap: wrap;
+
+    margin-top: 2rem;
+}
+
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+    .projects-preview,
+    .creative-preview {
+        padding: 3rem 1.4rem;
+    }
+
+    .projects-preview .home-actions,
+    .creative-preview .home-actions {
+        flex-direction: column;
+
+        width: 100%;
+    }
+
+    .projects-preview .button,
+    .creative-preview .button {
+        width: min(100%, 280px);
+    }
+
+}
+
+/* ========================================
+   PHASE 2.5 — CREATOR AURA
+   ======================================== */
+
+.creator-preview {
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(0, 255, 136, 0.08),
+            transparent 55%
+        ),
+        rgba(10, 16, 13, 0.58);
+
+    border: 1px solid rgba(0, 255, 136, 0.16);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.045),
+        0 16px 50px rgba(0, 0, 0, 0.22);
+
+    transition:
+        transform var(--transition-normal),
+        border-color var(--transition-normal),
+        box-shadow var(--transition-normal);
+}
+
+
+/* ---------- CREATOR HOVER ---------- */
+
+.creator-preview:hover {
+    transform: translateY(-4px);
+
+    border-color: rgba(0, 255, 136, 0.32);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.055),
+        0 20px 55px rgba(0, 0, 0, 0.27),
+        0 0 35px rgba(0, 255, 136, 0.08);
+}
+
+
+/* ---------- CREATOR CONTENT ---------- */
+
+.creator-preview h2 {
+    position: relative;
+
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+
+    letter-spacing: -0.045em;
+
+    text-shadow:
+        0 0 24px rgba(0, 255, 136, 0.12);
+
+    transition:
+        color var(--transition-normal),
+        text-shadow var(--transition-normal);
+}
+
+
+/* ---------- HEADING AURA ---------- */
+
+.creator-preview:hover h2 {
+    color: var(--emerald);
+
+    text-shadow:
+        0 0 18px rgba(0, 255, 136, 0.18),
+        0 0 38px rgba(0, 255, 136, 0.08);
+}
+
+
+/* ---------- CREATOR DESCRIPTION ---------- */
+
+.creator-preview > p:not(.eyebrow) {
+    max-width: 620px;
+
+    margin-left: auto;
+    margin-right: auto;
+
+    line-height: 1.8;
+}
+
+
+/* ---------- CREATOR BUTTON ---------- */
+
+.creator-preview .home-actions {
+    margin-top: 2rem;
+}
+
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 700px) {
+
+    .creator-preview {
+        padding: 3rem 1.4rem;
+    }
+
+    .creator-preview h2 {
+        font-size: clamp(2.4rem, 12vw, 3.5rem);
+    }
+
+}
+
+
+
+/* ========================================
+   PHASE 2.5 — CREATOR AURA FIX
+   ======================================== */
+
+/*
+   The Creator section is currently the
+   4th home section on the homepage.
+*/
+
+main > .home-section:nth-of-type(4) {
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(0, 255, 136, 0.10),
+            transparent 55%
+        ),
+        rgba(10, 16, 13, 0.60);
+
+    border: 1px solid rgba(0, 255, 136, 0.18);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 18px 50px rgba(0, 0, 0, 0.22);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* ---------- CREATOR HOVER ---------- */
+
+main > .home-section:nth-of-type(4):hover {
+    transform: translateY(-5px);
+
+    border-color: rgba(0, 255, 136, 0.35);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 22px 60px rgba(0, 0, 0, 0.28),
+        0 0 35px rgba(0, 255, 136, 0.09);
+}
+
+
+/* ---------- CREATOR HEADING ---------- */
+
+main > .home-section:nth-of-type(4) h2 {
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+
+    letter-spacing: -0.045em;
+
+    text-shadow:
+        0 0 22px rgba(0, 255, 136, 0.12);
+
+    transition:
+        color 0.3s ease,
+        text-shadow 0.3s ease;
+}
+
+
+/* ---------- HEADING GLOW ---------- */
+
+main > .home-section:nth-of-type(4):hover h2 {
+    color: var(--emerald);
+
+    text-shadow:
+        0 0 18px rgba(0, 255, 136, 0.20),
+        0 0 40px rgba(0, 255, 136, 0.08);
+}
+
+
+/* ---------- CREATOR DESCRIPTION ---------- */
+
+main > .home-section:nth-of-type(4) > p:not(.eyebrow) {
+    max-width: 620px;
+
+    margin-left: auto;
+    margin-right: auto;
+
+    line-height: 1.8;
+}
+
+
+/* ---------- CREATOR BUTTON ---------- */
+
+main > .home-section:nth-of-type(4) .home-actions {
+    margin-top: 2rem;
+}
+
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 700px) {
+
+    main > .home-section:nth-of-type(4) {
+        padding: 3rem 1.4rem;
+    }
+
+    main > .home-section:nth-of-type(4) h2 {
+        font-size: clamp(2.4rem, 12vw, 3.5rem);
+    }
+
+}
+
+
+/* ========================================
+   PHASE 2.6 — CONTACT CTA AURA
+   ======================================== */
+
+.contact-preview {
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(0, 255, 136, 0.12),
+            transparent 60%
+        ),
+        rgba(8, 14, 11, 0.62);
+
+    border: 1px solid rgba(0, 255, 136, 0.2);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 18px 55px rgba(0, 0, 0, 0.25);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* ---------- CONTACT GLOW ---------- */
+
+.contact-preview::before {
+    content: "";
+
+    position: absolute;
+
+    width: 260px;
+    height: 260px;
+
+    left: 50%;
+    top: -170px;
+
+    transform: translateX(-50%);
+
+    background: rgba(0, 255, 136, 0.08);
+
+    border-radius: 50%;
+
+    filter: blur(55px);
+
+    pointer-events: none;
+}
+
+
+/* ---------- HOVER ---------- */
+
+.contact-preview:hover {
+    transform: translateY(-4px);
+
+    border-color: rgba(0, 255, 136, 0.38);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 22px 60px rgba(0, 0, 0, 0.3),
+        0 0 38px rgba(0, 255, 136, 0.1);
+}
+
+
+/* ---------- KEEP CONTENT ABOVE GLOW ---------- */
+
+.contact-preview > * {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ---------- CONTACT HEADING ---------- */
+
+.contact-preview h2 {
+    font-size: clamp(2.2rem, 6vw, 3.8rem);
+
+    letter-spacing: -0.04em;
+
+    text-shadow:
+        0 0 22px rgba(0, 255, 136, 0.1);
+
+    transition:
+        color 0.3s ease,
+        text-shadow 0.3s ease;
+}
+
+.contact-preview:hover h2 {
+    color: var(--emerald);
+
+    text-shadow:
+        0 0 18px rgba(0, 255, 136, 0.18),
+        0 0 38px rgba(0, 255, 136, 0.08);
+}
+
+
+/* ---------- CONTACT DESCRIPTION ---------- */
+
+.contact-preview > p:not(.eyebrow) {
+    max-width: 620px;
+
+    margin-left: auto;
+    margin-right: auto;
+
+    line-height: 1.8;
+}
+
+
+/* ---------- CTA BUTTON ---------- */
+
+.contact-preview .button-primary {
+    min-width: 190px;
+}
+
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 700px) {
+
+    .contact-preview {
+        padding: 3rem 1.4rem;
+    }
+
+    .contact-preview h2 {
+        font-size: clamp(2rem, 10vw, 3rem);
+    }
+
+}
+
+
+/* ========================================
+   PHASE 2.7 — FOOTER POLISH
+   ======================================== */
+
+.site-footer {
+    position: relative;
+
+    margin-top: 2rem;
+    padding: 3.5rem 1.5rem 2rem;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(8, 14, 11, 0.72),
+            rgba(4, 8, 6, 0.94)
+        );
+
+    border-top: 1px solid rgba(0, 255, 136, 0.12);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.025),
+        0 -15px 40px rgba(0, 0, 0, 0.18);
+}
+
+
+/* ---------- FOOTER CONTENT ---------- */
+
+.footer-content {
+    width: min(100%, 1000px);
+
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    text-align: center;
+}
+
+
+/* ---------- BRAND ---------- */
+
+.footer-brand {
+    margin: 0;
+
+    color: var(--emerald);
+
+    font-size: 1.35rem;
+    font-weight: 800;
+
+    letter-spacing: -0.02em;
+
+    text-shadow:
+        0 0 18px rgba(0, 255, 136, 0.12);
+}
+
+
+/* ---------- TAGLINE ---------- */
+
+.footer-tagline {
+    margin: 0.45rem 0 1.8rem;
+
+    color: var(--text-secondary);
+
+    font-size: 0.9rem;
+}
+
+
+/* ---------- FOOTER LINKS ---------- */
+
+.footer-links {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 1.5rem;
+
+    flex-wrap: wrap;
+
+    margin-bottom: 2rem;
+}
+
+.footer-links a {
+    color: var(--text-secondary);
+
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    transition:
+        color 0.25s ease,
+        text-shadow 0.25s ease;
+}
+
+.footer-links a:hover {
+    color: var(--emerald);
+
+    text-shadow:
+        0 0 12px rgba(0, 255, 136, 0.16);
+}
+
+
+/* ---------- COPYRIGHT ---------- */
+
+.footer-copyright {
+    margin: 0;
+
+    padding-top: 1.5rem;
+
+    width: 100%;
+
+    color: var(--text-muted);
+
+    font-size: 0.75rem;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 600px) {
+
+    .site-footer {
+        padding: 3rem 1rem 1.5rem;
+    }
+
+    .footer-links {
+        gap: 1rem 1.3rem;
+    }
+
+    .footer-links a {
+        font-size: 0.8rem;
+    }
+
+}
+
+/* ========================================
+   PHASE 3.2 — ABOUT PAGE AURA
+   ======================================== */
+
+
+/* ---------- ABOUT PAGE HEADER ---------- */
+
+.page-header {
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 5rem 1.5rem 4rem;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(0, 255, 136, 0.10),
+            transparent 60%
+        );
+
+    border-bottom: 1px solid rgba(0, 255, 136, 0.10);
+}
+
+.page-header h1 {
+    position: relative;
+
+    margin: 0.7rem auto 1rem;
+
+    max-width: 900px;
+
+    font-size: clamp(3rem, 8vw, 6rem);
+
+    line-height: 0.95;
+
+    letter-spacing: -0.055em;
+
+    text-shadow:
+        0 0 30px rgba(0, 255, 136, 0.10);
+}
+
+.page-header > p:not(.eyebrow) {
+    position: relative;
+
+    max-width: 650px;
+
+    margin: 0 auto;
+
+    line-height: 1.8;
+
+    color: var(--text-secondary);
+}
+
+
+/* ---------- ABOUT SECTIONS ---------- */
+
+main > .home-section {
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        rgba(10, 16, 13, 0.52);
+
+    border: 1px solid rgba(0, 255, 136, 0.12);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.035),
+        0 14px 45px rgba(0, 0, 0, 0.18);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* ---------- SECTION HOVER ---------- */
+
+main > .home-section:hover {
+    transform: translateY(-3px);
+
+    border-color: rgba(0, 255, 136, 0.24);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 18px 50px rgba(0, 0, 0, 0.23),
+        0 0 28px rgba(0, 255, 136, 0.05);
+}
+
+
+/* ---------- SECTION HEADINGS ---------- */
+
+main > .home-section h2 {
+    letter-spacing: -0.035em;
+
+    transition:
+        color 0.3s ease,
+        text-shadow 0.3s ease;
+}
+
+main > .home-section:hover h2 {
+    text-shadow:
+        0 0 18px rgba(0, 255, 136, 0.08);
+}
+
+
+/* ---------- ABOUT CARDS ---------- */
+
+.about-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 1rem;
+
+    margin-top: 2rem;
+}
+
+
+.about-card {
+    position: relative;
+
+    padding: 1.6rem;
+
+    background:
+        rgba(255, 255, 255, 0.025);
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+
+    border-radius: 18px;
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease;
+}
+
+
+.about-card:hover {
+    transform: translateY(-4px);
+
+    background:
+        rgba(0, 255, 136, 0.035);
+
+    border-color:
+        rgba(0, 255, 136, 0.20);
+}
+
+
+.about-card h3 {
+    margin-top: 0;
+
+    color: var(--emerald);
+
+    font-size: 1.15rem;
+}
+
+
+.about-card p {
+    margin-bottom: 0;
+
+    color: var(--text-secondary);
+
+    line-height: 1.7;
+}
+
+
+/* ---------- ABOUT CTA ---------- */
+
+main > .home-section:last-child {
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(0, 255, 136, 0.09),
+            transparent 60%
+        ),
+        rgba(8, 14, 11, 0.60);
+}
+
+main > .home-section:last-child > p:not(.eyebrow) {
+    max-width: 650px;
+
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 800px) {
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .page-header {
+        padding: 4rem 1.2rem 3rem;
+    }
+
+    .page-header h1 {
+        font-size: clamp(2.7rem, 13vw, 4rem);
+    }
+
+    main > .home-section {
+        padding: 2.5rem 1.3rem;
+    }
+
+    .about-card {
+        padding: 1.3rem;
+    }
+
+}
+
+/* ========================================
+   PHASE 3.6 — ABOUT PAGE FINISHING PASS
+   ======================================== */
+
+
+/* ---------- PHILOSOPHY QUOTE ---------- */
+
+main > .home-section blockquote {
+    position: relative;
+
+    max-width: 760px;
+
+    margin: 2.5rem auto;
+
+    padding: 1.8rem 2rem 1.8rem 2.5rem;
+
+    background: rgba(0, 255, 136, 0.035);
+
+    border-left: 3px solid rgba(0, 255, 136, 0.55);
+    border-radius: 0 16px 16px 0;
+
+    color: var(--text-primary);
+
+    font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+
+    line-height: 1.7;
+
+    font-style: italic;
+
+    box-shadow:
+        inset 0 0 25px rgba(0, 255, 136, 0.025),
+        0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+
+/* ---------- IDENTITY SIGNATURE ---------- */
+
+.identity-line {
+    margin: 2.5rem auto 0;
+
+    color: var(--emerald);
+
+    font-size: 0.95rem;
+
+    font-style: italic;
+
+    letter-spacing: 0.02em;
+
+    text-align: center;
+
+    opacity: 0.85;
+
+    text-shadow:
+        0 0 14px rgba(0, 255, 136, 0.12);
+}
+
+
+/* ---------- SMARTER CARD GRID ---------- */
+
+.about-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(6, minmax(0, 1fr));
+
+    gap: 1rem;
+
+    margin-top: 2rem;
+}
+
+
+/* 3-column layout */
+
+.about-grid > .about-card {
+    grid-column: span 2;
+}
+
+
+/* 2-column layout when the last row
+   contains two cards */
+
+.about-grid > .about-card:nth-last-child(2):nth-child(odd) {
+    grid-column: 2 / span 2;
+}
+
+
+/* ---------- CARD POLISH ---------- */
+
+.about-card {
+    min-height: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: flex-start;
+}
+
+.about-card h3 {
+    margin-bottom: 0.7rem;
+}
+
+
+/* ---------- ABOUT SECTION SPACING ---------- */
+
+main > .home-section {
+    margin-bottom: 1.5rem;
+}
+
+
+/* ---------- STRONGER HERO ---------- */
+
+.page-header h1 {
+    text-shadow:
+        0 0 25px rgba(0, 255, 136, 0.10),
+        0 0 55px rgba(0, 255, 136, 0.04);
+}
+
+
+/* ---------- FINAL CTA ---------- */
+
+main > .home-section:last-child {
+    margin-top: 2rem;
+
+    border-color:
+        rgba(0, 255, 136, 0.20);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 18px 55px rgba(0, 0, 0, 0.22),
+        0 0 35px rgba(0, 255, 136, 0.05);
+}
+
+
+/* ---------- TABLET ---------- */
+
+@media (max-width: 900px) {
+
+    .about-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .about-grid > .about-card,
+    .about-grid > .about-card:nth-last-child(2):nth-child(odd) {
+        grid-column: span 1;
+    }
+
+}
+
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 600px) {
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-grid > .about-card,
+    .about-grid > .about-card:nth-last-child(2):nth-child(odd) {
+        grid-column: span 1;
+    }
+
+    main > .home-section blockquote {
+        margin: 2rem 0;
+
+        padding: 1.4rem 1.2rem 1.4rem 1.4rem;
+
+        font-size: 1rem;
+    }
+
+    .identity-line {
+        margin-top: 2rem;
+    }
+
+}
+
+/* ========================================
+   PHASE 3.6.2 — PHILOSOPHY QUOTE AURA
+   ======================================== */
+
+main > .home-section blockquote {
+    position: relative;
+
+    margin: 2.8rem auto;
+
+    padding: 2.5rem 2.5rem 2.5rem 3.5rem;
+
+    max-width: 760px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0, 255, 136, 0.055),
+            rgba(255, 255, 255, 0.018)
+        );
+
+    border: 1px solid rgba(0, 255, 136, 0.14);
+    border-left: 3px solid rgba(0, 255, 136, 0.65);
+
+    border-radius: 0 20px 20px 0;
+
+    color: var(--text-primary);
+
+    font-size: clamp(1.05rem, 2.3vw, 1.4rem);
+
+    line-height: 1.75;
+
+    font-style: italic;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.04),
+        0 12px 35px rgba(0, 0, 0, 0.18),
+        0 0 30px rgba(0, 255, 136, 0.035);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* ---------- GIANT OPEN QUOTE ---------- */
+
+main > .home-section blockquote::before {
+    content: "“";
+
+    position: absolute;
+
+    left: 1rem;
+    top: -0.25rem;
+
+    color: var(--emerald);
+
+    font-family: Georgia, serif;
+
+    font-size: 5rem;
+
+    line-height: 1;
+
+    opacity: 0.7;
+
+    text-shadow:
+        0 0 20px rgba(0, 255, 136, 0.18);
+}
+
+
+/* ---------- SUBTLE CLOSING QUOTE ---------- */
+
+main > .home-section blockquote::after {
+    content: "”";
+
+    position: absolute;
+
+    right: 1.2rem;
+    bottom: -1.2rem;
+
+    color: var(--emerald);
+
+    font-family: Georgia, serif;
+
+    font-size: 4rem;
+
+    line-height: 1;
+
+    opacity: 0.25;
+}
+
+
+/* ---------- QUOTE HOVER ---------- */
+
+main > .home-section blockquote:hover {
+    transform: translateY(-3px);
+
+    border-color:
+        rgba(0, 255, 136, 0.28);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 16px 42px rgba(0, 0, 0, 0.22),
+        0 0 35px rgba(0, 255, 136, 0.07);
+}
+
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 600px) {
+
+    main > .home-section blockquote {
+        margin: 2rem 0;
+
+        padding:
+            2rem
+            1.5rem
+            2rem
+            2.6rem;
+
+        font-size: 1rem;
+    }
+
+    main > .home-section blockquote::before {
+        left: 0.7rem;
+
+        font-size: 3.8rem;
+    }
+
+    main > .home-section blockquote::after {
+        right: 0.7rem;
+
+        font-size: 3rem;
+    }
+
+}
+
+/* ========================================
+   PHASE 3.6.3 — ABOUT CARD GRID FIX
+   ======================================== */
+
+.about-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 1rem;
+
+    margin-top: 2rem;
+
+    align-items: stretch;
+}
+
+
+/* ---------- EVERY CARD ---------- */
+
+.about-grid .about-card {
+    grid-column: auto;
+}
+
+
+/* ---------- 5-CARD LAYOUT ---------- */
+/*
+   5 cards:
+   [ 1 ][ 2 ][ 3 ]
+      [ 4 ][ 5 ]
+*/
+
+.about-grid .about-card:nth-child(4):last-child,
+.about-grid .about-card:nth-child(5):last-child {
+    grid-column: auto;
+}
+
+
+/* ---------- 5TH CARD ---------- */
+
+.about-grid .about-card:nth-child(5) {
+    grid-column: 2;
+}
+
+
+/* ---------- CARD HEIGHT ---------- */
+
+.about-grid .about-card {
+    min-height: 100%;
+
+    box-sizing: border-box;
+}
+
+
+/* ---------- TABLET ---------- */
+
+@media (max-width: 900px) {
+
+    .about-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .about-grid .about-card:nth-child(5) {
+        grid-column: auto;
+    }
+
+}
+
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 600px) {
+
+    .about-grid {
+        grid-template-columns: 1fr;
+
+        gap: 0.9rem;
+    }
+
+    .about-grid .about-card:nth-child(5) {
+        grid-column: auto;
+    }
+
+}
+/* ========================================
+   PHASE 3.6.3 — FIX CARD GRID
+   ======================================== */
+
+/* Reset the previous broken grid rules */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+
+/* Every card gets normal sizing */
+
+.about-grid .about-card {
+    grid-column: auto;
+    min-height: 100%;
+}
+
+
+/* ---------- 5 CARD GRID ---------- */
+
+/*
+   Only when there are exactly 5 cards:
+
+   [ 1 ][ 2 ][ 3 ]
+      [ 4 ][ 5 ]
+*/
+
+.about-grid:has(.about-card:nth-child(5):last-child) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.about-grid:has(.about-card:nth-child(5):last-child)
+.about-card {
+    grid-column: span 2;
+}
+
+
+/* Center cards 4 + 5 */
+
+.about-grid:has(.about-card:nth-child(5):last-child)
+.about-card:nth-child(4) {
+    grid-column: 2 / span 2;
+}
+
+.about-grid:has(.about-card:nth-child(5):last-child)
+.about-card:nth-child(5) {
+    grid-column: 4 / span 2;
+}
+
+
+/* ---------- TABLET ---------- */
+
+@media (max-width: 900px) {
+
+    .about-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-grid:has(.about-card:nth-child(5):last-child) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-grid:has(.about-card:nth-child(5):last-child)
+    .about-card {
+        grid-column: auto;
+    }
+
+}
+
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 600px) {
+
+    .about-grid,
+    .about-grid:has(.about-card:nth-child(5):last-child) {
+        grid-template-columns: 1fr;
+    }
+
+    .about-grid:has(.about-card:nth-child(5):last-child)
+    .about-card {
+        grid-column: auto;
+    }
+
+}
+
+/* ========================================
+   PHASE 3.6.3 — FINAL CARD GRID FIX
+   ======================================== */
+
+/* Base layout */
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+/* RESET ALL PREVIOUS CARD PLACEMENT */
+.about-grid .about-card {
+    grid-column: auto !important;
+    grid-row: auto !important;
+}
+
+
+/* ========================================
+   4-CARD GRIDS
+   ======================================== */
+
+/*
+   Exactly 4 cards:
+
+   [ 1 ][ 2 ][ 3 ][ 4 ]
+   
+   becomes:
+
+   [ 1 ][ 2 ]
+   [ 3 ][ 4 ]
+*/
+
+.about-grid:has(.about-card:nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+
+/* ========================================
+   5-CARD GRIDS
+   ======================================== */
+
+/*
+   Exactly 5 cards:
+
+   [ 1 ][ 2 ][ 3 ]
+      [ 4 ][ 5 ]
+*/
+
+.about-grid:has(.about-card:nth-child(5):last-child) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.about-grid:has(.about-card:nth-child(5):last-child)
+.about-card {
+    grid-column: span 2 !important;
+}
+
+/* Center cards 4 + 5 */
+.about-grid:has(.about-card:nth-child(5):last-child)
+.about-card:nth-child(4) {
+    grid-column: 2 / span 2 !important;
+}
+
+.about-grid:has(.about-card:nth-child(5):last-child)
+.about-card:nth-child(5) {
+    grid-column: 4 / span 2 !important;
+}
+
+
+/* ========================================
+   TABLET
+   ======================================== */
+
+@media (max-width: 900px) {
+
+    .about-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* 5-card layout becomes normal 2-column */
+    .about-grid:has(.about-card:nth-child(5):last-child) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-grid:has(.about-card:nth-child(5):last-child)
+    .about-card {
+        grid-column: auto !important;
+    }
+
+}
+
+/* ========================================
+   PHASE 4.2 — PROJECT BUTTON FIX
+   ======================================== */
+
+.home-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+
+    margin-top: 1.8rem;
+}
+
+
+/* Make anchor links actually behave visually
+   like buttons */
+
+.home-actions .button {
+    display: inline-block;
+
+    padding: 0.75rem 1.25rem;
+
+    border-radius: 12px;
+
+    text-decoration: none;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    line-height: 1.2;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+/* PRIMARY BUTTON */
+
+.home-actions .button-primary {
+    background: var(--emerald);
+
+    color: #06100b;
+
+    border: 1px solid var(--emerald);
+
+    box-shadow:
+        0 0 18px rgba(0, 255, 136, 0.12);
+}
+
+
+/* PRIMARY HOVER */
+
+.home-actions .button-primary:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 25px rgba(0, 255, 136, 0.22);
+}
+
+
+/* SECONDARY BUTTON */
+
+.home-actions .button-secondary {
+    background: rgba(255, 255, 255, 0.035);
+
+    color: var(--text-primary);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+
+/* SECONDARY HOVER */
+
+.home-actions .button-secondary:hover {
+    transform: translateY(-2px);
+
+    border-color:
+        rgba(0, 255, 136, 0.35);
+
+    color: var(--emerald);
+
+    background:
+        rgba(0, 255, 136, 0.045);
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .home-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .home-actions .button {
+        text-align: center;
+    }
+
+}
+/* ========================================
+   PHASE 4.4 — FEATURED PROJECT AURA
+   ======================================== */
+
+.featured-project {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) 180px;
+
+    gap: 2rem;
+
+    overflow: hidden;
+
+    padding: 2.5rem;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0, 255, 136, 0.075),
+            rgba(255, 255, 255, 0.018)
+        );
+
+    border: 1px solid rgba(0, 255, 136, 0.18);
+
+    border-radius: 22px;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 18px 50px rgba(0, 0, 0, 0.25),
+        0 0 45px rgba(0, 255, 136, 0.045);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* Subtle emerald glow */
+
+.featured-project::before {
+    content: "";
+
+    position: absolute;
+
+    width: 260px;
+    height: 260px;
+
+    top: -150px;
+    right: -100px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(0, 255, 136, 0.12),
+            transparent 70%
+        );
+
+    pointer-events: none;
+}
+
+
+/* Hover */
+
+@media (hover: hover) {
+
+    .featured-project:hover {
+        transform: translateY(-4px);
+
+        border-color:
+            rgba(0, 255, 136, 0.32);
+
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.06),
+            0 22px 55px rgba(0, 0, 0, 0.28),
+            0 0 55px rgba(0, 255, 136, 0.08);
+    }
+
+}
+
+
+/* Main content */
+
+.featured-project-content {
+    position: relative;
+
+    z-index: 1;
+}
+
+
+/* Project title */
+
+.featured-project h2 {
+    margin-top: 0.4rem;
+    margin-bottom: 1rem;
+
+    font-size:
+        clamp(2rem, 5vw, 3.2rem);
+
+    letter-spacing: -0.035em;
+
+    text-shadow:
+        0 0 25px rgba(0, 255, 136, 0.08);
+}
+
+
+/* Description */
+
+.featured-project-description {
+    max-width: 650px;
+
+    margin-bottom: 1.4rem;
+
+    font-size: 1.05rem;
+
+    line-height: 1.75;
+}
+
+
+/* Tech/status pills */
+
+.featured-project .project-meta {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 0.55rem;
+
+    margin-top: 1.2rem;
+}
+
+.featured-project .project-meta span {
+    display: inline-flex;
+
+    align-items: center;
+
+    padding: 0.38rem 0.7rem;
+
+    border: 1px solid rgba(0, 255, 136, 0.14);
+
+    border-radius: 999px;
+
+    background:
+        rgba(0, 255, 136, 0.045);
+
+    color: var(--emerald);
+
+    font-size: 0.75rem;
+
+    font-weight: 600;
+
+    letter-spacing: 0.06em;
+}
+
+
+/* Side panel */
+
+.featured-project-side {
+    position: relative;
+
+    z-index: 1;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    align-items: flex-end;
+
+    min-height: 180px;
+
+    padding-left: 1.5rem;
+
+    border-left: 1px solid
+        rgba(0, 255, 136, 0.12);
+}
+
+
+/* 01 marker */
+
+.featured-project-mark {
+    color: var(--emerald);
+
+    font-size: 4rem;
+
+    font-weight: 700;
+
+    line-height: 1;
+
+    opacity: 0.18;
+
+    letter-spacing: -0.08em;
+}
+
+
+/* Side text */
+
+.featured-project-side p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 0.85rem;
+
+    line-height: 1.7;
+
+    text-align: right;
+}
+
+
+/* Button spacing */
+
+.featured-project .home-actions {
+    margin-top: 1.6rem;
+}
+
+
+/* ========================================
+   TABLET
+   ======================================== */
+
+@media (max-width: 800px) {
+
+    .featured-project {
+        grid-template-columns: 1fr;
+
+        gap: 1.5rem;
+    }
+
+    .featured-project-side {
+        min-height: auto;
+
+        padding-left: 0;
+        padding-top: 1.2rem;
+
+        border-left: none;
+
+        border-top: 1px solid
+            rgba(0, 255, 136, 0.12);
+
+        flex-direction: row;
+
+        align-items: center;
+    }
+
+    .featured-project-side p {
+        text-align: left;
+    }
+
+}
+
+
+/* ========================================
+   MOBILE
+   ======================================== */
+
+@media (max-width: 600px) {
+
+    .featured-project {
+        padding: 1.5rem;
+
+        border-radius: 18px;
+    }
+
+    .featured-project h2 {
+        font-size: 2rem;
+    }
+
+    .featured-project-description {
+        font-size: 0.95rem;
+    }
+
+    .featured-project-side {
+        padding-top: 1rem;
+    }
+
+    .featured-project-mark {
+        font-size: 2.8rem;
+    }
+
+}
+/* ========================================
+   PHASE 4.5 — PROJECT CARD SYSTEM
+   ======================================== */
+
+.project-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 1rem;
+
+    margin-top: 2rem;
+}
+
+
+/* ---------- PROJECT CARD ---------- */
+
+.project-card {
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-height: 250px;
+
+    padding: 1.6rem;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.035),
+            rgba(0, 255, 136, 0.018)
+        );
+
+    border: 1px solid rgba(255, 255, 255, 0.09);
+
+    border-radius: 18px;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.035),
+        0 12px 32px rgba(0, 0, 0, 0.16);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* Subtle background glow */
+
+.project-card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 150px;
+    height: 150px;
+
+    top: -80px;
+    right: -60px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(0, 255, 136, 0.09),
+            transparent 70%
+        );
+
+    pointer-events: none;
+}
+
+
+/* ---------- HOVER ---------- */
+
+@media (hover: hover) {
+
+    .project-card:hover {
+        transform: translateY(-5px);
+
+        border-color:
+            rgba(0, 255, 136, 0.22);
+
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.05),
+            0 18px 40px rgba(0, 0, 0, 0.22),
+            0 0 30px rgba(0, 255, 136, 0.045);
+    }
+
+}
+
+
+/* ---------- STATUS ---------- */
+
+.project-status {
+    position: relative;
+
+    z-index: 1;
+
+    display: inline-flex;
+
+    align-self: flex-start;
+
+    margin: 0 0 1rem;
+
+    padding: 0.3rem 0.65rem;
+
+    border: 1px solid rgba(0, 255, 136, 0.14);
+
+    border-radius: 999px;
+
+    background:
+        rgba(0, 255, 136, 0.045);
+
+    color: var(--emerald);
+
+    font-size: 0.7rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.08em;
+}
+
+
+/* ---------- TITLE ---------- */
+
+.project-card h3 {
+    position: relative;
+
+    z-index: 1;
+
+    margin: 0 0 0.7rem;
+
+    font-size: 1.35rem;
+
+    letter-spacing: -0.02em;
+}
+
+
+/* ---------- DESCRIPTION ---------- */
+
+.project-card > p:not(.project-status) {
+    position: relative;
+
+    z-index: 1;
+
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    line-height: 1.65;
+}
+
+
+/* ---------- TECHNOLOGY TAGS ---------- */
+
+.project-card .project-meta {
+    position: relative;
+
+    z-index: 1;
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 0.45rem;
+
+    margin-top: auto;
+
+    padding-top: 1.5rem;
+}
+
+.project-card .project-meta span {
+    display: inline-flex;
+
+    align-items: center;
+
+    padding: 0.32rem 0.6rem;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    border-radius: 999px;
+
+    background:
+        rgba(255, 255, 255, 0.025);
+
+    color: var(--text-secondary);
+
+    font-size: 0.68rem;
+
+    font-weight: 600;
+
+    letter-spacing: 0.04em;
+}
+
+
+/* ---------- STATUS VARIANTS ---------- */
+
+/* BUILDING */
+
+.project-card .project-status {
+    color: var(--emerald);
+
+    border-color:
+        rgba(0, 255, 136, 0.18);
+
+    background:
+        rgba(0, 255, 136, 0.05);
+}
+
+
+/* PENDING */
+
+.project-card:nth-child(2) .project-status,
+.project-card:nth-child(3) .project-status {
+    color: #b9b9b9;
+
+    border-color:
+        rgba(255, 255, 255, 0.1);
+
+    background:
+        rgba(255, 255, 255, 0.035);
+}
+
+
+/* ========================================
+   TABLET
+   ======================================== */
+
+@media (max-width: 900px) {
+
+    .project-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ========================================
+   MOBILE
+   ======================================== */
+
+@media (max-width: 600px) {
+
+    .project-grid {
+        grid-template-columns: 1fr;
+
+        gap: 0.9rem;
+    }
+
+    .project-card {
+        min-height: 220px;
+
+        padding: 1.35rem;
+    }
+
+}
+/* ========================================
+   PHASE 4.7 — PROJECT STATUS SYSTEM
+   ======================================== */
+
+/* Base status badge */
+
+.project-status {
+    position: relative;
+
+    display: inline-flex;
+
+    align-items: center;
+    gap: 0.45rem;
+
+    width: fit-content;
+
+    margin: 0 0 1rem;
+
+    padding: 0.35rem 0.7rem;
+
+    border-radius: 999px;
+
+    font-size: 0.68rem;
+    font-weight: 700;
+
+    letter-spacing: 0.08em;
+
+    line-height: 1;
+
+    background: rgba(255, 255, 255, 0.035);
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+/* ========================================
+   STATUS DOT
+   ======================================== */
+
+.project-status::before {
+    content: "";
+
+    width: 6px;
+    height: 6px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: currentColor;
+
+    box-shadow:
+        0 0 8px currentColor;
+}
+
+
+/* ========================================
+   LIVE
+   ======================================== */
+
+.featured-project .eyebrow {
+    color: var(--emerald);
+}
+
+
+/* ========================================
+   BUILDING
+   ======================================== */
+
+.project-card:nth-child(1) .project-status {
+    color: #4ddcff;
+
+    background:
+        rgba(77, 220, 255, 0.055);
+
+    border-color:
+        rgba(77, 220, 255, 0.18);
+
+    box-shadow:
+        0 0 14px rgba(77, 220, 255, 0.035);
+}
+
+
+/* ========================================
+   PENDING
+   ======================================== */
+
+.project-card:nth-child(2) .project-status,
+.project-card:nth-child(3) .project-status {
+    color: #d6b65c;
+
+    background:
+        rgba(214, 182, 92, 0.05);
+
+    border-color:
+        rgba(214, 182, 92, 0.16);
+
+    box-shadow:
+        0 0 14px rgba(214, 182, 92, 0.025);
+}
+
+
+/* ========================================
+   STATUS CARD INTERACTION
+   ======================================== */
+
+@media (hover: hover) {
+
+    .project-card:hover .project-status {
+        border-color: currentColor;
+
+        box-shadow:
+            0 0 14px color-mix(
+                in srgb,
+                currentColor 18%,
+                transparent
+            );
+    }
+
+}
+
+
+/* ========================================
+   STATUS LEGEND
+   ======================================== */
+
+.about-card h3 {
+    display: flex;
+
+    align-items: center;
+
+    gap: 0.45rem;
+}
+
+
+/* ========================================
+   MOBILE
+   ======================================== */
+
+@media (max-width: 600px) {
+
+    .project-status {
+        font-size: 0.64rem;
+
+        padding:
+            0.32rem 0.6rem;
+    }
+
+}
+
+
+/* ========================================
+   PHASE 4.8 — PROJECTS FINAL POLISH
+   ======================================== */
+
+/* ---------- PROJECTS HERO ---------- */
+
+.projects-hero {
+    padding-bottom: 1rem;
+}
+
+.projects-intro {
+    max-width: 680px;
+}
+
+
+/* ---------- FEATURED PROJECT ---------- */
+
+.featured-project {
+    scroll-margin-top: 100px;
+}
+
+
+/* ---------- PROJECT GRID ---------- */
+
+.project-grid {
+    align-items: stretch;
+}
+
+.project-card {
+    height: 100%;
+    box-sizing: border-box;
+}
+
+
+/* Keep project content organized */
+
+.project-card h3 {
+    line-height: 1.25;
+}
+
+.project-card > p:not(.project-status) {
+    max-width: 42rem;
+}
+
+
+/* ---------- PROJECT META ---------- */
+
+.project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+
+/* ---------- STATUS SECTION ---------- */
+
+.home-section .about-grid {
+    align-items: stretch;
+}
+
+.home-section .about-grid .about-card {
+    height: 100%;
+    box-sizing: border-box;
+}
+
+
+/* ---------- BUTTON SAFETY ---------- */
+
+.home-actions .button {
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   LARGE SCREENS
+   ======================================== */
+
+@media (min-width: 1100px) {
+
+    .project-grid {
+        gap: 1.2rem;
+    }
+
+    .project-card {
+        min-height: 270px;
+    }
+
+}
+
+
+/* ========================================
+   TABLET
+   ======================================== */
+
+@media (max-width: 900px) {
+
+    .featured-project {
+        margin-top: 1.5rem;
+    }
+
+    .project-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 1rem;
+    }
+
+    .project-card {
+        min-height: 240px;
+    }
+
+}
+
+
+/* ========================================
+   SMALL TABLET / LARGE PHONE
+   ======================================== */
+
+@media (max-width: 700px) {
+
+    .featured-project {
+        padding: 1.8rem;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card {
+        min-height: 0;
+    }
+
+    .home-actions {
+        flex-wrap: wrap;
+    }
+
+}
+
+
+/* ========================================
+   MOBILE
+   ======================================== */
+
+@media (max-width: 600px) {
+
+    .projects-hero {
+        padding-bottom: 0.5rem;
+    }
+
+    .projects-intro {
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+
+    .featured-project {
+        margin-top: 1rem;
+        padding: 1.35rem;
+        border-radius: 18px;
+    }
+
+    .featured-project h2 {
+        font-size: clamp(1.8rem, 9vw, 2.3rem);
+    }
+
+    .featured-project-description {
+        line-height: 1.65;
+    }
+
+    .featured-project .project-meta {
+        gap: 0.4rem;
+    }
+
+    .featured-project .project-meta span {
+        font-size: 0.68rem;
+    }
+
+    .project-card {
+        padding: 1.35rem;
+        border-radius: 16px;
+    }
+
+    .project-card h3 {
+        font-size: 1.25rem;
+    }
+
+    .project-card .project-meta {
+        padding-top: 1.25rem;
+    }
+
+    .home-actions .button {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+    .home-section .about-grid {
+        gap: 0.9rem;
+    }
+
+}
+
+
+/* ========================================
+   VERY SMALL PHONES
+   ======================================== */
+
+@media (max-width: 400px) {
+
+    .featured-project {
+        padding: 1.1rem;
+    }
+
+    .project-card {
+        padding: 1.1rem;
+    }
+
+    .featured-project-mark {
+        font-size: 2.4rem;
+    }
+
+}
+
+/* ========================================
+   MOBILE
+   ======================================== */
+
+@media (max-width: 600px) {
+
+    .about-grid,
+    .about-grid:has(.about-card:nth-child(4):last-child),
+    .about-grid:has(.about-card:nth-child(5):last-child) {
+        grid-template-columns: 1fr;
+    }
+
+    .about-grid .about-card {
+        grid-column: auto !important;
+    }
+
+}
+
+/* ========================================
+   PHASE 3.6.4 — ABOUT PAGE BREATHING ROOM
+   ======================================== */
+
+/* Give the About content a cleaner vertical rhythm */
+
+main > .home-section {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+
+/* Keep the first section from feeling glued
+   to the hero */
+
+main > .home-section:first-child {
+    margin-top: 3rem;
+}
+
+
+/* Give section headings some breathing room */
+
+main > .home-section h2 {
+    margin-bottom: 1.2rem;
+}
+
+
+/* Paragraph spacing inside About sections */
+
+main > .home-section > p:not(.eyebrow) {
+    margin-top: 0.8rem;
+    margin-bottom: 0.8rem;
+}
+
+
+/* Don't over-space the eyebrow label */
+
+main > .home-section .eyebrow {
+    margin-bottom: 0.6rem;
+}
+
+
+/* Cards get consistent internal breathing room */
+
+.about-card {
+    padding: 1.6rem;
+}
+
+
+/* Keep the card grid separated from its heading */
+
+.about-grid {
+    margin-top: 2rem;
+}
+
+
+/* Give the philosophy quote some visual isolation */
+
+main > .home-section blockquote {
+    margin-top: 2.5rem;
+    margin-bottom: 2.5rem;
+}
+
+
+/* Signature line */
+
+.identity-line {
+    margin-top: 2.5rem;
+}
+
+
+/* Final CTA gets extra breathing room */
+
+main > .home-section:last-child {
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+}
+
+
+/* ========================================
+   TABLET
+   ======================================== */
+
+@media (max-width: 900px) {
+
+    main > .home-section {
+        margin-top: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    main > .home-section:first-child {
+        margin-top: 2rem;
+    }
+
+}
+
+
+/* ========================================
+   MOBILE
+   ======================================== */
+
+@media (max-width: 600px) {
+
+    main > .home-section {
+        margin-top: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    main > .home-section:first-child {
+        margin-top: 1.5rem;
+    }
+
+    main > .home-section h2 {
+        margin-bottom: 1rem;
+    }
+
+    main > .home-section > p:not(.eyebrow) {
+        margin-top: 0.65rem;
+        margin-bottom: 0.65rem;
+    }
+
+    .about-card {
+        padding: 1.3rem;
+    }
+
+    .about-grid {
+        margin-top: 1.5rem;
+    }
+
+    main > .home-section:last-child {
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+    }
+
+}
+
+
+
+/* ========================================
+   PHASE 5.2 — FEATURED EDIT
+   ======================================== */
+
+.featured-edit {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 0.85fr) minmax(320px, 1.15fr);
+
+    gap: 2rem;
+
+    overflow: hidden;
+
+    padding: 2.5rem;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0, 255, 136, 0.065),
+            rgba(255, 255, 255, 0.018)
+        );
+
+    border: 1px solid rgba(0, 255, 136, 0.16);
+
+    border-radius: 22px;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 18px 50px rgba(0, 0, 0, 0.25),
+        0 0 45px rgba(0, 255, 136, 0.04);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    scroll-margin-top: 100px;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* Ambient glow */
+
+.featured-edit::before {
+    content: "";
+
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    top: -180px;
+    right: -100px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(0, 255, 136, 0.11),
+            transparent 70%
+        );
+
+    pointer-events: none;
+}
+
+
+/* Hover */
+
+@media (hover: hover) {
+
+    .featured-edit:hover {
+        transform: translateY(-4px);
+
+        border-color:
+            rgba(0, 255, 136, 0.28);
+
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.06),
+            0 22px 55px rgba(0, 0, 0, 0.28),
+            0 0 50px rgba(0, 255, 136, 0.07);
+    }
+
+}
+
+
+/* Content */
+
+.featured-edit-content {
+    position: relative;
+
+    z-index: 1;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+}
+
+
+/* Title */
+
+.featured-edit h2 {
+    margin-top: 0.4rem;
+    margin-bottom: 1rem;
+
+    font-size:
+        clamp(2rem, 5vw, 3.2rem);
+
+    letter-spacing: -0.035em;
+}
+
+
+/* Description */
+
+.featured-edit-description {
+    max-width: 560px;
+
+    margin-bottom: 1rem;
+
+    color: var(--text-secondary);
+
+    font-size: 1.05rem;
+
+    line-height: 1.75;
+}
+
+
+/* Edit metadata */
+
+.edit-meta {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 0.5rem;
+
+    margin-top: 1rem;
+}
+
+.edit-meta span {
+    display: inline-flex;
+
+    align-items: center;
+
+    padding: 0.35rem 0.65rem;
+
+    border: 1px solid
+        rgba(0, 255, 136, 0.14);
+
+    border-radius: 999px;
+
+    background:
+        rgba(0, 255, 136, 0.04);
+
+    color: var(--emerald);
+
+    font-size: 0.7rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.06em;
+}
+
+
+/* ========================================
+   FEATURED PREVIEW
+   ======================================== */
+
+.featured-edit-preview {
+    position: relative;
+
+    z-index: 1;
+
+    min-width: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 300px;
+
+    padding: 0.8rem;
+
+    border: 1px solid
+        rgba(255, 255, 255, 0.08);
+
+    border-radius: 18px;
+
+    background:
+        rgba(0, 0, 0, 0.2);
+
+    box-shadow:
+        inset 0 1px 0
+        rgba(255, 255, 255, 0.04);
+}
+
+
+/* Preview itself */
+
+.edit-preview-placeholder {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 100%;
+
+    min-height: 270px;
+
+    overflow: hidden;
+
+    border-radius: 13px;
+
+    background:
+        radial-gradient(
+            circle at 50% 35%,
+            rgba(0, 255, 136, 0.09),
+            transparent 45%
+        ),
+        rgba(255, 255, 255, 0.025);
+
+    border: 1px solid
+        rgba(255, 255, 255, 0.06);
+}
+
+
+/* Preview label */
+
+.edit-preview-placeholder span {
+    padding: 0.5rem 0.8rem;
+
+    border: 1px solid
+        rgba(0, 255, 136, 0.16);
+
+    border-radius: 999px;
+
+    background:
+        rgba(0, 255, 136, 0.045);
+
+    color: var(--emerald);
+
+    font-size: 0.7rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.08em;
+}
+
+
+/* Fake cinematic scan line */
+
+.edit-preview-placeholder::after {
+    content: "";
+
+    position: absolute;
+
+    left: 10%;
+    right: 10%;
+
+    top: 50%;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(0, 255, 136, 0.3),
+            transparent
+        );
+
+    opacity: 0.5;
+
+    pointer-events: none;
+}
+
+
+/* ========================================
+   TABLET
+   ======================================== */
+
+@media (max-width: 850px) {
+
+    .featured-edit {
+        grid-template-columns: 1fr;
+
+        gap: 1.5rem;
+    }
+
+    .featured-edit-preview {
+        min-height: 280px;
+    }
+
+}
+
+
+/* ========================================
+   MOBILE
+   ======================================== */
+
+@media (max-width: 600px) {
+
+    .featured-edit {
+        padding: 1.35rem;
+
+        border-radius: 18px;
+    }
+
+    .featured-edit h2 {
+        font-size: 2rem;
+    }
+
+    .featured-edit-description {
+        font-size: 0.95rem;
+    }
+
+    .featured-edit-preview {
+        min-height: 220px;
+
+        padding: 0.55rem;
+
+        border-radius: 15px;
+    }
+
+    .edit-preview-placeholder {
+        min-height: 200px;
+
+        border-radius: 11px;
+    }
+
+}
+
+
+/* ========================================
+   PHASE 5.3 — EDIT GALLERY
+   ======================================== */
+
+.edit-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 1rem;
+
+    margin-top: 2rem;
+
+    align-items: stretch;
+}
+
+
+/* ========================================
+   EDIT CARD
+   ======================================== */
+
+.edit-card {
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.035),
+            rgba(0, 255, 136, 0.018)
+        );
+
+    border: 1px solid
+        rgba(255, 255, 255, 0.09);
+
+    border-radius: 18px;
+
+    box-shadow:
+        inset 0 1px 0
+        rgba(255, 255, 255, 0.035),
+        0 12px 32px
+        rgba(0, 0, 0, 0.16);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* Ambient glow */
+
+.edit-card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 160px;
+    height: 160px;
+
+    top: -90px;
+    right: -70px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(0, 255, 136, 0.09),
+            transparent 70%
+        );
+
+    pointer-events: none;
+}
+
+
+/* ========================================
+   HOVER
+   ======================================== */
+
+@media (hover: hover) {
+
+    .edit-card:hover {
+        transform: translateY(-5px);
+
+        border-color:
+            rgba(0, 255, 136, 0.24);
+
+        box-shadow:
+            inset 0 1px 0
+            rgba(255, 255, 255, 0.05),
+            0 18px 40px
+            rgba(0, 0, 0, 0.22),
+            0 0 32px
+            rgba(0, 255, 136, 0.05);
+    }
+
+}
+
+
+/* ========================================
+   PREVIEW
+   ======================================== */
+
+.edit-card-preview {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    aspect-ratio: 16 / 10;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 35%,
+            rgba(0, 255, 136, 0.085),
+            transparent 48%
+        ),
+        rgba(0, 0, 0, 0.22);
+
+    border-bottom: 1px solid
+        rgba(255, 255, 255, 0.07);
+}
+
+
+/* Preview frame */
+
+.edit-card-preview::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 12px;
+
+    border: 1px solid
+        rgba(255, 255, 255, 0.055);
+
+    border-radius: 10px;
+
+    pointer-events: none;
+}
+
+
+/* Preview label */
+
+.edit-card-preview span {
+    position: relative;
+
+    z-index: 1;
+
+    padding: 0.42rem 0.7rem;
+
+    border: 1px solid
+        rgba(0, 255, 136, 0.15);
+
+    border-radius: 999px;
+
+    background:
+        rgba(0, 255, 136, 0.04);
+
+    color: var(--emerald);
+
+    font-size: 0.68rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.08em;
+}
+
+
+/* Cinematic scan line */
+
+.edit-card-preview::after {
+    content: "";
+
+    position: absolute;
+
+    left: 12%;
+    right: 12%;
+
+    top: 50%;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(0, 255, 136, 0.24),
+            transparent
+        );
+
+    opacity: 0.55;
+
+    pointer-events: none;
+}
+
+
+/* ========================================
+   CARD CONTENT
+   ======================================== */
+
+.edit-card-content {
+    position: relative;
+
+    z-index: 1;
+
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1;
+
+    padding: 1.35rem;
+}
+
+
+/* Status */
+
+.edit-status {
+    align-self: flex-start;
+
+    margin: 0 0 0.8rem;
+
+    padding: 0.3rem 0.6rem;
+
+    border: 1px solid
+        rgba(0, 255, 136, 0.14);
+
+    border-radius: 999px;
+
+    background:
+        rgba(0, 255, 136, 0.04);
+
+    color: var(--emerald);
+
+    font-size: 0.66rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.08em;
+}
+
+
+/* Title */
+
+.edit-card h3 {
+    margin: 0 0 0.6rem;
+
+    font-size: 1.3rem;
+
+    line-height: 1.25;
+
+    letter-spacing: -0.02em;
+}
+
+
+/* Description */
+
+.edit-card-content > p:not(.edit-status) {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    line-height: 1.65;
+}
+
+
+/* Metadata */
+
+.edit-card .edit-meta {
+    margin-top: auto;
+
+    padding-top: 1.25rem;
+
+    gap: 0.4rem;
+}
+
+.edit-card .edit-meta span {
+    padding: 0.3rem 0.58rem;
+
+    border: 1px solid
+        rgba(255, 255, 255, 0.08);
+
+    border-radius: 999px;
+
+    background:
+        rgba(255, 255, 255, 0.025);
+
+    color: var(--text-secondary);
+
+    font-size: 0.66rem;
+
+    font-weight: 600;
+
+    letter-spacing: 0.04em;
+}
+
+
+/* ========================================
+   TABLET
+   ======================================== */
+
+@media (max-width: 900px) {
+
+    .edit-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ========================================
+   MOBILE
+   ======================================== */
+
+@media (max-width: 600px) {
+
+    .edit-grid {
+        grid-template-columns: 1fr;
+
+        gap: 0.9rem;
+    }
+
+    .edit-card {
+        border-radius: 16px;
+    }
+
+    .edit-card-content {
+        padding: 1.2rem;
+    }
+
+    .edit-card-preview {
+        aspect-ratio: 16 / 9;
+    }
+
+}

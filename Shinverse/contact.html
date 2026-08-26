@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact | ShinVerse</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html">MadeByShin</a>
+
+        <div>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="edits.html">Edits</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <main>
+
+        <header class="page-header">
+            <p class="eyebrow">GET IN TOUCH</p>
+
+            <h1>Contact</h1>
+
+            <p class="page-description">
+                Want to get in touch? You can find me here.
+            </p>
+        </header>
+
+        <section class="page-section">
+
+            <h2>Let's Connect</h2>
+
+            <p>
+                Reach out through email or find me on GitHub.
+            </p>
+
+            <div class="contact-links">
+
+                <div>
+                    <h3>Email</h3>
+
+                    <p id="email">
+                        ishaanbshinde12@gmail.com
+                    </p>
+
+                    <a href="mailto:ishaanbshinde12@gmail.com">
+                        Email Me
+                    </a>
+
+                    <button onclick="copyEmail()">
+                        Copy Email
+                    </button>
+                </div>
+
+                <div>
+                    <h3>GitHub</h3>
+
+                    <a
+                        href="https://github.com/ishaanbshinde"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Visit My GitHub
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>MadeByShin · Welcome to the ShinVerse.</p>
+    </footer>
+
+    <script>
+        function copyEmail() {
+            const email = "ishaanbshinde12@gmail.com";
+
+            navigator.clipboard.writeText(email)
+                .then(() => {
+                    alert("Email copied! 📋");
+                })
+                .catch(() => {
+                    alert("Couldn't copy the email.");
+                });
+        }
+    </script>
+
+</body>
+</html>
